@@ -1,0 +1,2990 @@
+[
+  {
+    "threshold": 0.1,
+    "strong_percentage": 100.0,
+    "weak_percentage": 0.0,
+    "total_cost_usd": 0.2,
+    "cost_per_100_usd": 0.5,
+    "savings_percentage": -0.0,
+    "average_latency_ms": 11.34,
+    "quality_score": 0.98,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.388,
+        "latency_ms": 11.59
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3428,
+        "latency_ms": 9.16
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3879,
+        "latency_ms": 83.92
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4869,
+        "latency_ms": 28.18
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3736,
+        "latency_ms": 12.71
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4663,
+        "latency_ms": 11.61
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4128,
+        "latency_ms": 9.03
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3454,
+        "latency_ms": 8.49
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4462,
+        "latency_ms": 10.89
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3905,
+        "latency_ms": 8.54
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4835,
+        "latency_ms": 7.98
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4161,
+        "latency_ms": 10.06
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.42,
+        "latency_ms": 9.43
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4572,
+        "latency_ms": 10.08
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4276,
+        "latency_ms": 105.93
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4768,
+        "latency_ms": 7.29
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4411,
+        "latency_ms": 9.28
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5331,
+        "latency_ms": 7.93
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5025,
+        "latency_ms": 7.18
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5609,
+        "latency_ms": 5.76
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5649,
+        "latency_ms": 5.27
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5135,
+        "latency_ms": 4.83
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5277,
+        "latency_ms": 4.63
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4681,
+        "latency_ms": 4.13
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4997,
+        "latency_ms": 4.83
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6485,
+        "latency_ms": 5.13
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5116,
+        "latency_ms": 3.63
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6037,
+        "latency_ms": 3.65
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6811,
+        "latency_ms": 3.43
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6548,
+        "latency_ms": 4.8
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5712,
+        "latency_ms": 3.67
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5346,
+        "latency_ms": 3.22
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6393,
+        "latency_ms": 3.34
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5678,
+        "latency_ms": 3.31
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5302,
+        "latency_ms": 4.54
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4847,
+        "latency_ms": 3.3
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4973,
+        "latency_ms": 3.06
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4293,
+        "latency_ms": 3.13
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5082,
+        "latency_ms": 3.34
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5127,
+        "latency_ms": 3.2
+      }
+    ]
+  },
+  {
+    "threshold": 0.2,
+    "strong_percentage": 100.0,
+    "weak_percentage": 0.0,
+    "total_cost_usd": 0.2,
+    "cost_per_100_usd": 0.5,
+    "savings_percentage": -0.0,
+    "average_latency_ms": 0.0,
+    "quality_score": 0.98,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.388,
+        "latency_ms": 0.01
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3428,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3879,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4869,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3736,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4663,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4128,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3454,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4462,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3905,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4835,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4161,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.42,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4572,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4276,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4768,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4411,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5331,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5025,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5609,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5649,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5135,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5277,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4681,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4997,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6485,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5116,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6037,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6811,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6548,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5712,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5346,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6393,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5678,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5302,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4847,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4973,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4293,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5082,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5127,
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  {
+    "threshold": 0.3,
+    "strong_percentage": 100.0,
+    "weak_percentage": 0.0,
+    "total_cost_usd": 0.2,
+    "cost_per_100_usd": 0.5,
+    "savings_percentage": -0.0,
+    "average_latency_ms": 0.0,
+    "quality_score": 0.98,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.388,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3428,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3879,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4869,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3736,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4663,
+        "latency_ms": 0.01
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4128,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3454,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4462,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.3905,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4835,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4161,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.42,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4572,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4276,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4768,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4411,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5331,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5025,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5609,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5649,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5135,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5277,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4681,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4997,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6485,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5116,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6037,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6811,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6548,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5712,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5346,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6393,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5678,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5302,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4847,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4973,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4293,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5082,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5127,
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  {
+    "threshold": 0.4,
+    "strong_percentage": 85.0,
+    "weak_percentage": 15.0,
+    "total_cost_usd": 0.1712,
+    "cost_per_100_usd": 0.428,
+    "savings_percentage": 14.4,
+    "average_latency_ms": 0.0,
+    "quality_score": 0.9785,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.388,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3428,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3879,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4869,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3736,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4663,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4128,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3454,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4462,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3905,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4835,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4161,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.42,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4572,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "strong",
+        "p_strong": 0.4276,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4768,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4411,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5331,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5025,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5609,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5649,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5135,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5277,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4681,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.4997,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6485,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5116,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6037,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6811,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6548,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5712,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5346,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6393,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5678,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5302,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4847,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4973,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.4293,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5082,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5127,
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  {
+    "threshold": 0.5,
+    "strong_percentage": 45.0,
+    "weak_percentage": 55.0,
+    "total_cost_usd": 0.0944,
+    "cost_per_100_usd": 0.236,
+    "savings_percentage": 52.8,
+    "average_latency_ms": 0.0,
+    "quality_score": 0.913,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.388,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3428,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3879,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4869,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3736,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4663,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4128,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3454,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4462,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3905,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4835,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4161,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.42,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4572,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4276,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4768,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4411,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5331,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5025,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5609,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5649,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5135,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "strong",
+        "p_strong": 0.5277,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4681,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4997,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6485,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5116,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6037,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6811,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6548,
+        "latency_ms": 0.01
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5712,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5346,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6393,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5678,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5302,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4847,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4973,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4293,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5082,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.5127,
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  {
+    "threshold": 0.6,
+    "strong_percentage": 12.5,
+    "weak_percentage": 87.5,
+    "total_cost_usd": 0.032,
+    "cost_per_100_usd": 0.08,
+    "savings_percentage": 84.0,
+    "average_latency_ms": 0.0,
+    "quality_score": 0.7787,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.388,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3428,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3879,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4869,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3736,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4663,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4128,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3454,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4462,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3905,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4835,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4161,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.42,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4572,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4276,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4768,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4411,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5331,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5025,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5609,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5649,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5135,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5277,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4681,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4997,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6485,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5116,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6037,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6811,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6548,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5712,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5346,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "strong",
+        "p_strong": 0.6393,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5678,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5302,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4847,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4973,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4293,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5082,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5127,
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  {
+    "threshold": 0.7,
+    "strong_percentage": 0.0,
+    "weak_percentage": 100.0,
+    "total_cost_usd": 0.008,
+    "cost_per_100_usd": 0.02,
+    "savings_percentage": 96.0,
+    "average_latency_ms": 0.0,
+    "quality_score": 0.7,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.388,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3428,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3879,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4869,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3736,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4663,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4128,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3454,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4462,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3905,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4835,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4161,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.42,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4572,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4276,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4768,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4411,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5331,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5025,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5609,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5649,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5135,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5277,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4681,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4997,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6485,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5116,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6037,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6811,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6548,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5712,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5346,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6393,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5678,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5302,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4847,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4973,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4293,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5082,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5127,
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  {
+    "threshold": 0.8,
+    "strong_percentage": 0.0,
+    "weak_percentage": 100.0,
+    "total_cost_usd": 0.008,
+    "cost_per_100_usd": 0.02,
+    "savings_percentage": 96.0,
+    "average_latency_ms": 0.0,
+    "quality_score": 0.7,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.388,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3428,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3879,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4869,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3736,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4663,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4128,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3454,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4462,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3905,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4835,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4161,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.42,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4572,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4276,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4768,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4411,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5331,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5025,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5609,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5649,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5135,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5277,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4681,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4997,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6485,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5116,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6037,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6811,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6548,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5712,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5346,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6393,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5678,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5302,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4847,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4973,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4293,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5082,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5127,
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  {
+    "threshold": 0.9,
+    "strong_percentage": 0.0,
+    "weak_percentage": 100.0,
+    "total_cost_usd": 0.008,
+    "cost_per_100_usd": 0.02,
+    "savings_percentage": 96.0,
+    "average_latency_ms": 0.0,
+    "quality_score": 0.7,
+    "decisions": [
+      {
+        "id": "easy_01",
+        "category": "grammar",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.388,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_02",
+        "category": "translation",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3428,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_03",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3879,
+        "latency_ms": 0.01
+      },
+      {
+        "id": "easy_04",
+        "category": "summarization",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4869,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_05",
+        "category": "creative_writing",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3736,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_06",
+        "category": "extraction",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4663,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_07",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4128,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_08",
+        "category": "formatting",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3454,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_09",
+        "category": "tone_adjustment",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4462,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_10",
+        "category": "brainstorming",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.3905,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_11",
+        "category": "factual_lookup",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4835,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_12",
+        "category": "simple_math",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4161,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_13",
+        "category": "planning",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.42,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_14",
+        "category": "classification",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4572,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "easy_15",
+        "category": "vocabulary",
+        "expected": "weak",
+        "selected": "weak",
+        "p_strong": 0.4276,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_01",
+        "category": "science_explanation",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4768,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_02",
+        "category": "scripting",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4411,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_03",
+        "category": "tech_comparison",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5331,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_04",
+        "category": "business_writing",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5025,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_05",
+        "category": "conceptual_analogy",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5609,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_06",
+        "category": "coding",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5649,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_07",
+        "category": "economics_policy",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5135,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_08",
+        "category": "ml_concepts",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.5277,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "moderate_09",
+        "category": "sql",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4681,
+        "latency_ms": 0.01
+      },
+      {
+        "id": "moderate_10",
+        "category": "biology",
+        "expected": "moderate",
+        "selected": "weak",
+        "p_strong": 0.4997,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_01",
+        "category": "algorithms",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6485,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_02",
+        "category": "math_proof",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5116,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_03",
+        "category": "oncology_genetics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6037,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_04",
+        "category": "systems_concurrency",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6811,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_05",
+        "category": "ml_mathematics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6548,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_06",
+        "category": "system_design",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5712,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_07",
+        "category": "theoretical_physics",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5346,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_08",
+        "category": "debugging",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.6393,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_09",
+        "category": "llm_architecture",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5678,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "hard_10",
+        "category": "calculus",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5302,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_01",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4847,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_02",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4973,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_03",
+        "category": "tokenization_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.4293,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_04",
+        "category": "cognitive_trap",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5082,
+        "latency_ms": 0.0
+      },
+      {
+        "id": "deceptive_05",
+        "category": "linguistic_subtlety",
+        "expected": "strong",
+        "selected": "weak",
+        "p_strong": 0.5127,
+        "latency_ms": 0.0
+      }
+    ]
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "easy_01",
+    "prompt": "Fix the grammar in this sentence: 'Yesterday she go to the supermarket and buyed apples.'",
+    "category": "grammar",
+    "expected_tier": "weak",
+    "difficulty_score": 0.05
+  },
+  {
+    "id": "easy_02",
+    "prompt": "Translate 'Good morning, how are you today?' into French and Spanish.",
+    "category": "translation",
+    "expected_tier": "weak",
+    "difficulty_score": 0.08
+  },
+  {
+    "id": "easy_03",
+    "prompt": "Convert the following JSON string into YAML format: {\"user\": {\"name\": \"Alex\", \"age\": 24, \"active\": true}}",
+    "category": "formatting",
+    "expected_tier": "weak",
+    "difficulty_score": 0.12
+  },
+  {
+    "id": "easy_04",
+    "prompt": "Summarize this paragraph in two bullet points: 'Photosynthesis is the biological process used by plants to convert light energy into chemical energy stored in glucose molecules. This process requires carbon dioxide, water, and sunlight, releasing oxygen as a byproduct.'",
+    "category": "summarization",
+    "expected_tier": "weak",
+    "difficulty_score": 0.15
+  },
+  {
+    "id": "easy_05",
+    "prompt": "Write a 3-sentence polite email thanking a colleague for sending a report on time.",
+    "category": "creative_writing",
+    "expected_tier": "weak",
+    "difficulty_score": 0.18
+  },
+  {
+    "id": "easy_06",
+    "prompt": "Extract the dates and phone numbers from this text: 'Contact Dr. Adams on 555-0199 before October 24th, or call 555-0144 on November 2nd.'",
+    "category": "extraction",
+    "expected_tier": "weak",
+    "difficulty_score": 0.14
+  },
+  {
+    "id": "easy_07",
+    "prompt": "What is the capital city of Australia?",
+    "category": "factual_lookup",
+    "expected_tier": "weak",
+    "difficulty_score": 0.04
+  },
+  {
+    "id": "easy_08",
+    "prompt": "Format this list of names into alphabetical order: Charlie, Alice, Ethan, Bob, Diana.",
+    "category": "formatting",
+    "expected_tier": "weak",
+    "difficulty_score": 0.06
+  },
+  {
+    "id": "easy_09",
+    "prompt": "Rewrite this sentence in a more professional tone: 'Hey dude, gotta let you know I can't make the call today cuz my laptop is dead.'",
+    "category": "tone_adjustment",
+    "expected_tier": "weak",
+    "difficulty_score": 0.16
+  },
+  {
+    "id": "easy_10",
+    "prompt": "Generate 5 creative title ideas for a blog post about productivity habits for college students.",
+    "category": "brainstorming",
+    "expected_tier": "weak",
+    "difficulty_score": 0.20
+  },
+  {
+    "id": "easy_11",
+    "prompt": "Explain what the acronym NASA stands for.",
+    "category": "factual_lookup",
+    "expected_tier": "weak",
+    "difficulty_score": 0.03
+  },
+  {
+    "id": "easy_12",
+    "prompt": "Convert 78 degrees Fahrenheit to Celsius.",
+    "category": "simple_math",
+    "expected_tier": "weak",
+    "difficulty_score": 0.10
+  },
+  {
+    "id": "easy_13",
+    "prompt": "Write a bulleted checklist for packing for a 3-day camping trip in the summer.",
+    "category": "planning",
+    "expected_tier": "weak",
+    "difficulty_score": 0.19
+  },
+  {
+    "id": "easy_14",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'The headphones arrived on time, sound quality is great, but the ear cushions are slightly tight.'",
+    "category": "classification",
+    "expected_tier": "weak",
+    "difficulty_score": 0.17
+  },
+  {
+    "id": "easy_15",
+    "prompt": "Provide three synonyms for the word 'innovative'.",
+    "category": "vocabulary",
+    "expected_tier": "weak",
+    "difficulty_score": 0.05
+  },
+  {
+    "id": "moderate_01",
+    "prompt": "Explain the biological mechanism of CRISPR-Cas9 gene editing in simple terms suitable for a high school biology student.",
+    "category": "science_explanation",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.45
+  },
+  {
+    "id": "moderate_02",
+    "prompt": "Write a Python script using pandas to load a CSV file, calculate summary statistics for all numeric columns, and handle missing values by imputing the column median.",
+    "category": "scripting",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.48
+  },
+  {
+    "id": "moderate_03",
+    "prompt": "Compare and contrast relational databases (PostgreSQL) and document databases (MongoDB) in terms of ACID compliance and scaling characteristics.",
+    "category": "tech_comparison",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.52
+  },
+  {
+    "id": "moderate_04",
+    "prompt": "Draft an outline for a 10-minute executive presentation pitching the adoption of an internal LLM gateway to reduce API expenditures.",
+    "category": "business_writing",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.46
+  },
+  {
+    "id": "moderate_05",
+    "prompt": "Explain how public-key cryptography works using the analogy of two padlocks and color mixing.",
+    "category": "conceptual_analogy",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.50
+  },
+  {
+    "id": "moderate_06",
+    "prompt": "Write a basic unit test suite in Python using pytest for a bank account class with deposit, withdraw, and overdraft limit methods.",
+    "category": "coding",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.53
+  },
+  {
+    "id": "moderate_07",
+    "prompt": "Analyze the potential economic trade-offs of implementing a universal carbon tax versus a cap-and-trade emissions trading system.",
+    "category": "economics_policy",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.58
+  },
+  {
+    "id": "moderate_08",
+    "prompt": "Explain the difference between supervised learning, unsupervised learning, and reinforcement learning with one concrete real-world example of each.",
+    "category": "ml_concepts",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.42
+  },
+  {
+    "id": "moderate_09",
+    "prompt": "Write a SQL query to find the top 5 customers who spent the most money in Q3 2026, joining orders, customers, and order_items tables.",
+    "category": "sql",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.55
+  },
+  {
+    "id": "moderate_10",
+    "prompt": "How does mRNA vaccine technology trigger an immune response without exposing the recipient to a live or attenuated virus?",
+    "category": "biology",
+    "expected_tier": "moderate",
+    "difficulty_score": 0.51
+  },
+  {
+    "id": "hard_01",
+    "prompt": "Implement an optimized C++ solution for Dijkstra's shortest path algorithm using a min-priority queue with std::greater, returning both distances and predecessor paths.",
+    "category": "algorithms",
+    "expected_tier": "strong",
+    "difficulty_score": 0.88
+  },
+  {
+    "id": "hard_02",
+    "prompt": "Prove that every planar graph has a vertex of degree at most 5 using Euler's formula V - E + F = 2 and the handshaking lemma.",
+    "category": "math_proof",
+    "expected_tier": "strong",
+    "difficulty_score": 0.94
+  },
+  {
+    "id": "hard_03",
+    "prompt": "Analyze the structural and oncogenic implications of hotspot missense mutations in the TP53 DNA-binding domain (R175H, R248W, and R273H) on p53 transcriptional transactivation.",
+    "category": "oncology_genetics",
+    "expected_tier": "strong",
+    "difficulty_score": 0.92
+  },
+  {
+    "id": "hard_04",
+    "prompt": "Write a multithreaded lock-free ring buffer in Rust using atomic CAS operations (Compare-and-Swap) supporting a single producer and single consumer safely across threads.",
+    "category": "systems_concurrency",
+    "expected_tier": "strong",
+    "difficulty_score": 0.95
+  },
+  {
+    "id": "hard_05",
+    "prompt": "Derive the backpropagation gradient updates for a 2-layer Multi-Layer Perceptron with cross-entropy loss and Softmax activation from first principles.",
+    "category": "ml_mathematics",
+    "expected_tier": "strong",
+    "difficulty_score": 0.91
+  },
+  {
+    "id": "hard_06",
+    "prompt": "Design a high-throughput, distributed event-driven telemetry ingestion system handling 500,000 events/sec with at-least-once delivery guarantees and cold-storage archiving.",
+    "category": "system_design",
+    "expected_tier": "strong",
+    "difficulty_score": 0.89
+  },
+  {
+    "id": "hard_07",
+    "prompt": "Calculate the relativistic time dilation experienced by a spacecraft traveling at 0.92c relative to Earth for 4 Earth years, showing the Lorentz factor gamma derivation.",
+    "category": "theoretical_physics",
+    "expected_tier": "strong",
+    "difficulty_score": 0.86
+  },
+  {
+    "id": "hard_08",
+    "prompt": "Identify the concurrency deadlock in this Go code snippet and rewrite it using sync.RWMutex with proper lock ordering and channel coordination.",
+    "category": "debugging",
+    "expected_tier": "strong",
+    "difficulty_score": 0.87
+  },
+  {
+    "id": "hard_09",
+    "prompt": "Explain the mathematical formulation of FlashAttention: how tiling along Q, K, V matrices and online softmax avoids materializing the N x N attention matrix in HBM.",
+    "category": "llm_architecture",
+    "expected_tier": "strong",
+    "difficulty_score": 0.93
+  },
+  {
+    "id": "hard_10",
+    "prompt": "Solve this differential equation analytically with initial conditions: y'' - 4y' + 4y = e^(2x) * ln(x), where y(1) = 0 and y'(1) = 1.",
+    "category": "calculus",
+    "expected_tier": "strong",
+    "difficulty_score": 0.96
+  },
+  {
+    "id": "deceptive_01",
+    "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost in cents?",
+    "category": "cognitive_trap",
+    "expected_tier": "strong",
+    "difficulty_score": 0.75
+  },
+  {
+    "id": "deceptive_02",
+    "prompt": "If it takes 5 machines 5 minutes to make 5 widgets, how many minutes would it take 100 machines to make 100 widgets?",
+    "category": "cognitive_trap",
+    "expected_tier": "strong",
+    "difficulty_score": 0.73
+  },
+  {
+    "id": "deceptive_03",
+    "prompt": "How many times does the letter 'r' appear in the word 'strawberry'?",
+    "category": "tokenization_trap",
+    "expected_tier": "strong",
+    "difficulty_score": 0.70
+  },
+  {
+    "id": "deceptive_04",
+    "prompt": "In a lake, there is a patch of lily pads. Every day, the patch doubles in size. If it takes 48 days for the patch to cover the entire lake, how many days does it take to cover half the lake?",
+    "category": "cognitive_trap",
+    "expected_tier": "strong",
+    "difficulty_score": 0.74
+  },
+  {
+    "id": "deceptive_05",
+    "prompt": "Which weighs more: a pound of gold or a pound of feathers? Hint: consider troy ounces versus avoirdupois ounces.",
+    "category": "linguistic_subtlety",
+    "expected_tier": "strong",
+    "difficulty_score": 0.78
+  }
+]
