@@ -7,3 +7,8 @@ __pycache__/
 .venv
 env/
 venv/
+
+# internal notes live in the private tks-internal repo
+CLAUDE.md
+PROGRESS.md
+.vscode
