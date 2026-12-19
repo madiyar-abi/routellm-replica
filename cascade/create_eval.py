@@ -103,8 +103,15 @@ def main() -> dict:
                   "accuracy_diff": demo[1]["accuracy"] - full_pt["accuracy"],
                   "accuracy_diff_95ci": [lo, hi]}
 
+    buckets = [(0, 8), (8, 16), (16, 32), (32, 64), (64, 128)]
+    by_position = {f"{lo}-{hi}": {
+        name: float(np.mean([np.mean(t[lo:hi]) for t, o in zip(traces, weak_ok) if o == want and len(t) > lo]))
+        for name, want in (("wrong", False), ("right", True))} for lo, hi in buckets}
+
     results = {
         "n": len(d["ids"]),
+        "weak_answer_tokens": {"mean": float(weak_len.mean()), "median": float(np.median(weak_len))},
+        "entropy_by_position": by_position,
         "trace_check": {"within_0.02": int((diffs < 0.02).sum()), "max_abs_diff": float(diffs.max())},
         "reference": {"weak_acc": float(weak_ok.mean()), "strong_acc": float(strong_ok.mean()),
                       "oracle_acc": float((weak_ok | strong_ok).mean()),
