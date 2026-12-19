@@ -63,3 +63,29 @@ def test_cv_picks_from_all_ks_and_reports_every_fold():
     assert [c["fold"] for c in out["chosen"]] == list(range(5))
     assert all(c["k"] in (8, None) for c in out["chosen"])
     assert 0.0 <= out["accuracy"] <= 1.0
+
+
+def test_latency_counts_only_tokens_read_before_escalating():
+    from cascade.early_exit import mean_latency
+    s = np.array([0.9, 0.1])
+    weak_lat, weak_len, strong_lat = np.array([10.0, 4.0]), np.array([100, 40]), np.array([20.0, 20.0])
+    # problem 0 escalates after 10 of 100 tokens: 1.0 s + 20 s; problem 1 keeps its weak answer: 4 s
+    assert math.isclose(mean_latency(s, 0.5, weak_lat, weak_len, strong_lat, 10), (21.0 + 4.0) / 2)
+    assert math.isclose(mean_latency(s, 0.5, weak_lat, weak_len, strong_lat, None), (30.0 + 4.0) / 2)
+
+
+def test_handoff_wait_averages_only_escalated_questions():
+    from cascade.early_exit import handoff_wait
+    s = np.array([0.9, 0.1, 0.8])
+    weak_lat, weak_len = np.array([10.0, 4.0, 6.0]), np.array([100, 40, 30])
+    assert math.isclose(handoff_wait(s, 0.5, weak_lat, weak_len, 10), (1.0 + 2.0) / 2)
+    assert math.isclose(handoff_wait(s, 0.5, weak_lat, weak_len, None), (10.0 + 6.0) / 2)
+    assert math.isnan(handoff_wait(s, 2.0, weak_lat, weak_len, 10))
+
+
+def test_paired_bootstrap_brackets_the_observed_difference():
+    from cascade.early_exit import paired_bootstrap
+    a = np.array([1, 1, 1, 0] * 25, bool)
+    b = np.array([1, 0, 1, 0] * 25, bool)
+    lo, hi = paired_bootstrap(a, b, n=500, seed=0)
+    assert lo <= 0.25 <= hi and lo > 0

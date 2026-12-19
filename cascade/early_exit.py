@@ -86,3 +86,32 @@ def cv_at_budget(scores_by_k: dict, weak_ok, strong_ok, weak_len, weak_params, s
     return {"accuracy": float(np.where(esc_all, strong_ok, weak_ok).mean()),
             "cost": float(cost.mean() / norm), "strong_share": float(esc_all.mean()),
             "chosen": chosen}
+
+
+def mean_latency(scores, threshold, weak_latency, weak_len, strong_latency, k) -> float:
+    """Mean seconds to a final answer: the weak model's time for the tokens it wrote, plus the
+    strong model's time when the question is escalated. Weak time per token is taken per problem
+    from the measured generation (latency / tokens)."""
+    weak_latency, weak_len = np.asarray(weak_latency, float), np.asarray(weak_len, float)
+    read = weak_len if k is None else np.minimum(weak_len, k)
+    esc = np.asarray(scores, float) >= threshold
+    t = np.where(esc, weak_latency * read / weak_len + np.asarray(strong_latency, float), weak_latency)
+    return float(t.mean())
+
+
+def handoff_wait(scores, threshold, weak_latency, weak_len, k) -> float:
+    """Mean seconds an escalated question spends in the weak model before the strong one starts."""
+    weak_latency, weak_len = np.asarray(weak_latency, float), np.asarray(weak_len, float)
+    esc = np.asarray(scores, float) >= threshold
+    if not esc.any():
+        return float("nan")
+    read = weak_len if k is None else np.minimum(weak_len, k)
+    return float((weak_latency * read / weak_len)[esc].mean())
+
+
+def paired_bootstrap(a_ok, b_ok, n: int = 2000, seed: int = 0) -> tuple[float, float]:
+    """95% interval for accuracy(a) - accuracy(b) when both routers answer the same problems."""
+    diff = np.asarray(a_ok, float) - np.asarray(b_ok, float)
+    rng = np.random.default_rng(seed)
+    means = diff[rng.integers(0, len(diff), (n, len(diff)))].mean(axis=1)
+    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
