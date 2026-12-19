@@ -9,6 +9,17 @@
 > 
 > *Built by Rat Madiyar for TKS Focus Stage 2 (Build).*
 
+## Stage 3 (Iterate): real models, real grading
+
+The numbers in this README come from the Build, where quality was simulated. In Stage 3 I ran two local models (Qwen2.5-0.5B and 3B) on 150 auto-graded problems. I then compared this router with a trained embedding router, a token-entropy cascade and a hybrid of the two.
+
+Results:
+- The weak model's token entropy predicts its mistakes best: AUROC 0.82, against 0.59 for this Build router.
+- At half the compute budget, the entropy cascade reaches 66.0% accuracy, against 61.3% for this router.
+- The bat-and-ball blind spot did not reproduce: the 0.5B model solves it.
+
+Code is in `cascade/`; the full write-up is [STAGE_3_ITERATE_WRITEUP.md](STAGE_3_ITERATE_WRITEUP.md).
+
 ---
 
 ## 📌 Architecture Overview

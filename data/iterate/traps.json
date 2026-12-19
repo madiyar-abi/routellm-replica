@@ -1,0 +1,182 @@
+[
+ {
+  "id": "trap_01",
+  "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost, in cents?",
+  "gold": 5.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_02",
+  "prompt": "A glove and a cap cost $2.20 in total. The glove costs $2.00 more than the cap. How much does the cap cost, in cents?",
+  "gold": 10.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_03",
+  "prompt": "A pen and a notebook cost $3.30 together. The notebook costs $3.00 more than the pen. How many cents does the pen cost?",
+  "gold": 15.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_04",
+  "prompt": "A sandwich and a juice cost $5.40 together. The sandwich costs $5.00 more than the juice. What does the juice cost, in cents?",
+  "gold": 20.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_05",
+  "prompt": "If it takes 5 machines 5 minutes to make 5 widgets, how many minutes would it take 100 machines to make 100 widgets?",
+  "gold": 5.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_06",
+  "prompt": "If 8 printers print 8 pages in 8 minutes, how many minutes do 80 printers need to print 80 pages?",
+  "gold": 8.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_07",
+  "prompt": "In a lake there is a patch of lily pads. Every day the patch doubles in size. It takes 48 days to cover the whole lake. How many days does it take to cover half of the lake?",
+  "gold": 47.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_08",
+  "prompt": "Bacteria in a jar double every minute. The jar is full after 60 minutes. After how many minutes was the jar half full?",
+  "gold": 59.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_09",
+  "prompt": "Algae on a pond triples in area every day and covers the whole pond on day 30. On which day did it cover one third of the pond?",
+  "gold": 29.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_10",
+  "prompt": "You are running a race and you pass the person in second place. What place are you in now? Give the number.",
+  "gold": 2.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_11",
+  "prompt": "A farmer has 17 sheep. All but 9 run away. How many sheep does the farmer have left?",
+  "gold": 9.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_12",
+  "prompt": "How many months of the year have at least 28 days?",
+  "gold": 12.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_13",
+  "prompt": "A doctor gives you 3 pills and tells you to take one every half hour, starting now. How many minutes will the pills last?",
+  "gold": 60.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_14",
+  "prompt": "A clock strikes 6 times at 6 o'clock, and it takes 5 seconds from the first strike to the last. With the same spacing, how many seconds does it take to strike 12 times at noon?",
+  "gold": 11.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_15",
+  "prompt": "A straight fence is 100 meters long with a post every 10 meters, including a post at each end. How many posts are there?",
+  "gold": 11.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_16",
+  "prompt": "It takes 12 minutes to cut a log into 4 pieces. At the same rate, how many minutes does it take to cut a log into 8 pieces?",
+  "gold": 28.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_17",
+  "prompt": "Walking from the 1st floor to the 3rd floor takes 30 seconds. At the same pace, how many seconds does it take to walk from the 1st floor to the 6th floor?",
+  "gold": 75.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_18",
+  "prompt": "A snail is at the bottom of a 10-meter well. Each day it climbs 3 meters, and each night it slides back 2 meters. On which day does it first reach the top?",
+  "gold": 8.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_19",
+  "prompt": "A book costs $10 plus half of its own price. How many dollars does the book cost?",
+  "gold": 20.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_20",
+  "prompt": "A brick weighs 1 kg plus half a brick. How many kilograms does one brick weigh?",
+  "gold": 2.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_21",
+  "prompt": "When I was 6, my sister was half my age. Now I am 70. How old is my sister?",
+  "gold": 67.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_22",
+  "prompt": "You drive to a town at 60 km/h and drive back the same road at 40 km/h. What is your average speed for the whole trip, in km/h?",
+  "gold": 48.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_23",
+  "prompt": "A stock price rises by 50% and then falls by 50%. What percent of the original price is it worth now?",
+  "gold": 75.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_24",
+  "prompt": "A price goes up by 20% and then down by 20%. By what percent did the price change overall? Use a negative number for a decrease.",
+  "gold": -4.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_25",
+  "prompt": "Jerry's grade is both the 15th highest and the 15th lowest in his class. How many students are in the class?",
+  "gold": 29.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_26",
+  "prompt": "Three towels laid out in the sun take 3 hours to dry. How many hours do 9 towels take if they are all laid out at the same time?",
+  "gold": 3.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_27",
+  "prompt": "A woman has 4 sons, and each son has exactly 1 sister. How many children does the woman have?",
+  "gold": 5.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_28",
+  "prompt": "Divide 30 by one half and then add 10. What is the result?",
+  "gold": 70.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_29",
+  "prompt": "After a 20% discount, a jacket costs $80. What was the original price in dollars?",
+  "gold": 100.0,
+  "category": "trap"
+ },
+ {
+  "id": "trap_30",
+  "prompt": "A shirt was marked up by 25% and now costs $50. What was the price before the markup, in dollars?",
+  "gold": 40.0,
+  "category": "trap"
+ }
+]

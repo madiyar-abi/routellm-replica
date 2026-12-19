@@ -1,0 +1,8 @@
+# Stage 3 (Iterate) adds local model inference on top of requirements.txt
+-r requirements.txt
+torch>=2.4
+transformers>=4.45
+huggingface_hub>=0.25
+pandas>=2.0
+pyarrow>=14
+pytest>=8

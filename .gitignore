@@ -12,3 +12,4 @@ venv/
 CLAUDE.md
 PROGRESS.md
 .vscode
+.pytest_cache/
