@@ -5,13 +5,15 @@ Reads the Iterate generations and the per-token traces, writes data/create/resul
     python3 -m cascade.create_eval
 """
 import json
+import math
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-from .early_exit import (cv_at_budget, early_curve, exit_costs, handoff_wait, mean_latency,
-                         paired_bootstrap, prefix_scores)
+from .early_exit import (auroc_intervals, cv_over_splits, early_curve, exit_costs, handoff_wait,
+                         mean_latency, paired_bootstrap, prefix_scores, random_routing_accuracy,
+                         window_scores)
 from .generate import load_cache
 from .trace import load_traces
 
@@ -22,6 +24,17 @@ BUDGETS = (0.25, 0.5, 0.75)
 
 def key(k) -> str:
     return "full" if k is None else str(k)
+
+
+def _json_safe(x):
+    """Infinite thresholds (always / never escalate) become "inf" strings: bare Infinity is not JSON."""
+    if isinstance(x, dict):
+        return {k: _json_safe(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_json_safe(v) for v in x]
+    if isinstance(x, float) and not math.isfinite(x):
+        return None if math.isnan(x) else str(x)
+    return x
 
 
 def _best_under(points, budget):
@@ -37,6 +50,7 @@ def load_inputs():
     strong = [rows[("strong", i)] for i in ids]
     return {
         "ids": ids,
+        "category": np.array([r["category"] for r in weak]),
         "traces": [traces[i] for i in ids],
         "weak_ok": np.array([r["correct"] for r in weak]),
         "strong_ok": np.array([r["correct"] for r in strong]),
@@ -69,6 +83,10 @@ def main() -> dict:
     def answers_ok(k, threshold):
         return np.where(scores[k] >= threshold, strong_ok, weak_ok)
 
+    def cv(scores_by_k, budget):
+        return cv_over_splits(scores_by_k, weak_ok, strong_ok, weak_len, wp, strong_cost, budget=budget)
+
+    weak_share = float((wp * weak_len).mean() / strong_cost.mean())
     per_k = {}
     for k in KS:
         _, esc_cost = exit_costs(weak_len, wp, strong_cost, k)
@@ -79,18 +97,21 @@ def main() -> dict:
             "mean_weak_tokens_read_if_escalated": float(read.mean()),
             "share_answers_shorter_than_k": float((weak_len <= (k or 0)).mean()) if k else 1.0,
             "best_at_budget": {str(b): with_latency(_best_under(curves[k], b), k) for b in BUDGETS},
-            "cv_at_budget": {str(b): cv_at_budget({k: scores[k]}, weak_ok, strong_ok, weak_len, wp,
-                                                  strong_cost, b) for b in BUDGETS},
+            **auroc_intervals(y, scores[k], scores[None]),
+            "auroc_by_category": {c: float(roc_auc_score(y[d["category"] == c], scores[k][d["category"] == c]))
+                                  for c in sorted(set(d["category"].tolist()))},
+            "cv_at_budget": {str(b): cv({k: scores[k]}, b) for b in BUDGETS},
             "cheapest_matching_full_cascade_at_0.5":
                 with_latency(min(match, key=lambda p: p["cost"]), k) if match else None,
             "curve": curves[k],
         }
 
-    auto = {str(b): cv_at_budget(scores, weak_ok, strong_ok, weak_len, wp, strong_cost, b)
-            for b in BUDGETS}
-    for v in auto.values():
-        for c in v["chosen"]:
-            c["k"] = key(c["k"])
+    auto = {str(b): cv(scores, b) for b in BUDGETS}
+    skip = {}
+    for a, b in ((16, 32), (16, 64)):  # exploratory: leave out the tokens that restate the question
+        s = window_scores(traces, a, b)
+        skip[f"{a}-{b}"] = {"auroc_weak_wrong": float(roc_auc_score(y, s)),
+                            "cv_at_budget": {str(q): cv({b: s}, q) for q in BUDGETS}}
 
     demo = max(((k, p) for k in KS for p in curves[k] if p["cost"] <= 0.5 + 1e-9),
                key=lambda kp: (kp[1]["accuracy"], -kp[1]["cost"], -(kp[0] or 10**9)))
@@ -115,13 +136,16 @@ def main() -> dict:
         "trace_check": {"within_0.02": int((diffs < 0.02).sum()), "max_abs_diff": float(diffs.max())},
         "reference": {"weak_acc": float(weak_ok.mean()), "strong_acc": float(strong_ok.mean()),
                       "oracle_acc": float((weak_ok | strong_ok).mean()),
-                      "weak_cost_share": float((wp * weak_len).mean() / strong_cost.mean()),
+                      "weak_cost_share": weak_share,
+                      "random_routing_acc": {str(b): random_routing_accuracy(weak_ok, strong_ok, weak_share, b)
+                                             for b in BUDGETS},
                       "weak_latency_s": float(d["weak_latency"].mean()),
                       "strong_latency_s": float(d["strong_latency"].mean()),
                       "full_cascade_best_acc_at_0.5": full_target},
         "ks": [key(k) for k in KS],
         "per_k": per_k,
         "auto_k_cv_at_budget": auto,
+        "skip_restating_tokens": skip,
         "comparison_at_0.5": comparison,
         "demo_default": {"k": demo[0], "threshold": demo[1]["threshold"],
                          **{f: with_latency(demo[1], demo[0])[f] for f in ("accuracy", "cost", "latency_s")}},
@@ -131,7 +155,7 @@ def main() -> dict:
                         for n, i in enumerate(d["ids"])],
     }
     RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    RESULTS_PATH.write_text(json.dumps(results, indent=1))
+    RESULTS_PATH.write_text(json.dumps(_json_safe(results), indent=1, allow_nan=False))
     return results
 
 
@@ -144,7 +168,7 @@ if __name__ == "__main__":
               f"cost={b['cost']:.3f} lat={b['latency_s']:.1f}s  CV@0.5 acc={c['accuracy']:.3f} cost={c['cost']:.3f}  "
               f"match-full cost={m['cost']:.3f} lat={m['latency_s']:.1f}s" if m else "")
     for b, v in r["auto_k_cv_at_budget"].items():
-        print(f"auto-k CV@{b}: acc={v['accuracy']:.3f} cost={v['cost']:.3f} ks={[c['k'] for c in v['chosen']]}")
+        print(f"auto-k CV@{b}: acc={v['accuracy']:.3f} cost={v['cost']:.3f} ks={v['k_picked']}")
     print("demo_default", r["demo_default"])
     c = r["comparison_at_0.5"]
     print(f"k={c['early_k']} vs full @0.5: acc {c['early']['accuracy']:.3f} vs {c['full']['accuracy']:.3f} "

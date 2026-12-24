@@ -35,6 +35,11 @@
   "strong_acc": 0.86,
   "oracle_acc": 0.8666666666666667,
   "weak_cost_share": 0.17255729959300742,
+  "random_routing_acc": {
+   "0.25": 0.4913944157704452,
+   "0.5": 0.6142629438469634,
+   "0.75": 0.7371314719234817
+  },
   "weak_latency_s": 5.34314,
   "strong_latency_s": 16.32174,
   "full_cascade_best_acc_at_0.5": 0.66
@@ -78,102 +83,52 @@
      "handoff_wait_s": 0.15692037968281075
     }
    },
+   "auroc_95ci": [
+    0.49670430199430204,
+    0.681281160968661
+   ],
+   "diff_vs_full_95ci": [
+    -0.3333529411764705,
+    -0.12293014728802398
+   ],
+   "auroc_by_category": {
+    "easy": 0.8681318681318682,
+    "gsm8k": 0.5612121212121213,
+    "trap": 0.45
+   },
    "cv_at_budget": {
     "0.25": {
-     "accuracy": 0.5,
-     "cost": 0.25934871891389516,
-     "strong_share": 0.09333333333333334,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 8,
-       "threshold": 0.61055375
-      },
-      {
-       "fold": 1,
-       "k": 8,
-       "threshold": 0.68452125
-      },
-      {
-       "fold": 2,
-       "k": 8,
-       "threshold": 0.65418
-      },
-      {
-       "fold": 3,
-       "k": 8,
-       "threshold": 0.68452125
-      },
-      {
-       "fold": 4,
-       "k": 8,
-       "threshold": 0.62645125
-      }
-     ]
+     "accuracy": 0.49666666666666676,
+     "accuracy_min": 0.49333333333333335,
+     "accuracy_max": 0.5066666666666667,
+     "cost": 0.24818130060998111,
+     "strong_share": 0.08233333333333333,
+     "splits": 20,
+     "k_picked": {
+      "8": 100
+     }
     },
     "0.5": {
-     "accuracy": 0.6133333333333333,
-     "cost": 0.49682803338561227,
-     "strong_share": 0.36666666666666664,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 8,
-       "threshold": 0.45937125
-      },
-      {
-       "fold": 1,
-       "k": 8,
-       "threshold": 0.49710624999999997
-      },
-      {
-       "fold": 2,
-       "k": 8,
-       "threshold": 0.48299125
-      },
-      {
-       "fold": 3,
-       "k": 8,
-       "threshold": 0.503695
-      },
-      {
-       "fold": 4,
-       "k": 8,
-       "threshold": 0.45937125
-      }
-     ]
+     "accuracy": 0.5980000000000001,
+     "accuracy_min": 0.5866666666666667,
+     "accuracy_max": 0.6133333333333333,
+     "cost": 0.48946905822960235,
+     "strong_share": 0.3576666666666667,
+     "splits": 20,
+     "k_picked": {
+      "8": 100
+     }
     },
     "0.75": {
-     "accuracy": 0.7666666666666667,
-     "cost": 0.7153626761631372,
-     "strong_share": 0.6266666666666667,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 8,
-       "threshold": 0.35543
-      },
-      {
-       "fold": 1,
-       "k": 8,
-       "threshold": 0.3729625
-      },
-      {
-       "fold": 2,
-       "k": 8,
-       "threshold": 0.35543
-      },
-      {
-       "fold": 3,
-       "k": 8,
-       "threshold": 0.35543
-      },
-      {
-       "fold": 4,
-       "k": 8,
-       "threshold": 0.35543
-      }
-     ]
+     "accuracy": 0.7739999999999999,
+     "accuracy_min": 0.76,
+     "accuracy_max": 0.78,
+     "cost": 0.7200560948683641,
+     "strong_share": 0.6353333333333333,
+     "splits": 20,
+     "k_picked": {
+      "8": 100
+     }
     }
    },
    "cheapest_matching_full_cascade_at_0.5": {
@@ -186,7 +141,7 @@
    },
    "curve": [
     {
-     "threshold": -Infinity,
+     "threshold": "-inf",
      "strong_share": 1.0,
      "accuracy": 0.86,
      "cost": 1.0048542738474717
@@ -1086,7 +1041,7 @@
      "cost": 0.17727379001983568
     },
     {
-     "threshold": Infinity,
+     "threshold": "inf",
      "strong_share": 0.0,
      "accuracy": 0.4533333333333333,
      "cost": 0.17255729959300742
@@ -1123,102 +1078,52 @@
      "handoff_wait_s": 0.2952389886013185
     }
    },
+   "auroc_95ci": [
+    0.4848639758179232,
+    0.6691159592045947
+   ],
+   "diff_vs_full_95ci": [
+    -0.33588207649573343,
+    -0.14441074049445762
+   ],
+   "auroc_by_category": {
+    "easy": 0.8021978021978022,
+    "gsm8k": 0.5599999999999999,
+    "trap": 0.47000000000000003
+   },
    "cv_at_budget": {
     "0.25": {
-     "accuracy": 0.4866666666666667,
-     "cost": 0.24697135238169607,
-     "strong_share": 0.07333333333333333,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 16,
-       "threshold": 0.544045
-      },
-      {
-       "fold": 1,
-       "k": 16,
-       "threshold": 0.75040375
-      },
-      {
-       "fold": 2,
-       "k": 16,
-       "threshold": 0.75040375
-      },
-      {
-       "fold": 3,
-       "k": 16,
-       "threshold": 0.716069375
-      },
-      {
-       "fold": 4,
-       "k": 16,
-       "threshold": 0.5503087499999999
-      }
-     ]
+     "accuracy": 0.4883333333333334,
+     "accuracy_min": 0.48,
+     "accuracy_max": 0.5133333333333333,
+     "cost": 0.24515419001462108,
+     "strong_share": 0.07566666666666666,
+     "splits": 20,
+     "k_picked": {
+      "16": 100
+     }
     },
     "0.5": {
-     "accuracy": 0.6066666666666667,
-     "cost": 0.48739985112250006,
-     "strong_share": 0.36666666666666664,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 16,
-       "threshold": 0.4520025
-      },
-      {
-       "fold": 1,
-       "k": 16,
-       "threshold": 0.465455625
-      },
-      {
-       "fold": 2,
-       "k": 16,
-       "threshold": 0.45721187500000005
-      },
-      {
-       "fold": 3,
-       "k": 16,
-       "threshold": 0.45721187500000005
-      },
-      {
-       "fold": 4,
-       "k": 16,
-       "threshold": 0.44547375
-      }
-     ]
+     "accuracy": 0.6063333333333335,
+     "accuracy_min": 0.5933333333333334,
+     "accuracy_max": 0.6133333333333333,
+     "cost": 0.48679167153349645,
+     "strong_share": 0.3666666666666667,
+     "splits": 20,
+     "k_picked": {
+      "16": 100
+     }
     },
     "0.75": {
-     "accuracy": 0.7266666666666667,
-     "cost": 0.7220415935932494,
-     "strong_share": 0.62,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 16,
-       "threshold": 0.35779374999999997
-      },
-      {
-       "fold": 1,
-       "k": 16,
-       "threshold": 0.39106
-      },
-      {
-       "fold": 2,
-       "k": 16,
-       "threshold": 0.37954124999999994
-      },
-      {
-       "fold": 3,
-       "k": 16,
-       "threshold": 0.37954124999999994
-      },
-      {
-       "fold": 4,
-       "k": 16,
-       "threshold": 0.36142250000000004
-      }
-     ]
+     "accuracy": 0.728,
+     "accuracy_min": 0.72,
+     "accuracy_max": 0.7333333333333333,
+     "cost": 0.7280140528607493,
+     "strong_share": 0.6323333333333333,
+     "splits": 20,
+     "k_picked": {
+      "16": 100
+     }
     }
    },
    "cheapest_matching_full_cascade_at_0.5": {
@@ -1231,7 +1136,7 @@
    },
    "curve": [
     {
-     "threshold": -Infinity,
+     "threshold": "-inf",
      "strong_share": 1.0,
      "accuracy": 0.86,
      "cost": 1.0097085476949437
@@ -2131,7 +2036,7 @@
      "cost": 0.1781980018341425
     },
     {
-     "threshold": Infinity,
+     "threshold": "inf",
      "strong_share": 0.0,
      "accuracy": 0.4533333333333333,
      "cost": 0.17255729959300742
@@ -2168,102 +2073,52 @@
      "handoff_wait_s": 0.6074042113400283
     }
    },
+   "auroc_95ci": [
+    0.6444810580820701,
+    0.8080459043429935
+   ],
+   "diff_vs_full_95ci": [
+    -0.17468216571834996,
+    -0.01119901289945085
+   ],
+   "auroc_by_category": {
+    "easy": 0.967032967032967,
+    "gsm8k": 0.6654545454545455,
+    "trap": 0.73
+   },
    "cv_at_budget": {
     "0.25": {
-     "accuracy": 0.5,
-     "cost": 0.23966960082736213,
-     "strong_share": 0.08,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 32,
-       "threshold": 0.6826734375
-      },
-      {
-       "fold": 1,
-       "k": 32,
-       "threshold": 0.739918125
-      },
-      {
-       "fold": 2,
-       "k": 32,
-       "threshold": 0.7378271875
-      },
-      {
-       "fold": 3,
-       "k": 32,
-       "threshold": 0.763150625
-      },
-      {
-       "fold": 4,
-       "k": 32,
-       "threshold": 0.7336100000000001
-      }
-     ]
+     "accuracy": 0.5066666666666666,
+     "accuracy_min": 0.4866666666666667,
+     "accuracy_max": 0.52,
+     "cost": 0.24530604002031065,
+     "strong_share": 0.08666666666666667,
+     "splits": 20,
+     "k_picked": {
+      "32": 100
+     }
     },
     "0.5": {
-     "accuracy": 0.6866666666666666,
-     "cost": 0.5080828900341889,
-     "strong_share": 0.38666666666666666,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 32,
-       "threshold": 0.45784499999999995
-      },
-      {
-       "fold": 1,
-       "k": 32,
-       "threshold": 0.511555625
-      },
-      {
-       "fold": 2,
-       "k": 32,
-       "threshold": 0.5104296875000001
-      },
-      {
-       "fold": 3,
-       "k": 32,
-       "threshold": 0.5125284374999999
-      },
-      {
-       "fold": 4,
-       "k": 32,
-       "threshold": 0.511555625
-      }
-     ]
+     "accuracy": 0.6753333333333333,
+     "accuracy_min": 0.6666666666666666,
+     "accuracy_max": 0.6866666666666666,
+     "cost": 0.4888350235727076,
+     "strong_share": 0.3713333333333333,
+     "splits": 20,
+     "k_picked": {
+      "32": 100
+     }
     },
     "0.75": {
-     "accuracy": 0.76,
-     "cost": 0.7329728483627699,
-     "strong_share": 0.6333333333333333,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 32,
-       "threshold": 0.3809384375
-      },
-      {
-       "fold": 1,
-       "k": 32,
-       "threshold": 0.4068175
-      },
-      {
-       "fold": 2,
-       "k": 32,
-       "threshold": 0.39959
-      },
-      {
-       "fold": 3,
-       "k": 32,
-       "threshold": 0.4068175
-      },
-      {
-       "fold": 4,
-       "k": 32,
-       "threshold": 0.39959
-      }
-     ]
+     "accuracy": 0.7633333333333334,
+     "accuracy_min": 0.7533333333333333,
+     "accuracy_max": 0.7733333333333333,
+     "cost": 0.7316208274617472,
+     "strong_share": 0.6266666666666666,
+     "splits": 20,
+     "k_picked": {
+      "32": 100
+     }
     }
    },
    "cheapest_matching_full_cascade_at_0.5": {
@@ -2276,7 +2131,7 @@
    },
    "curve": [
     {
-     "threshold": -Infinity,
+     "threshold": "-inf",
      "strong_share": 1.0,
      "accuracy": 0.86,
      "cost": 1.0194170953898876
@@ -3176,7 +3031,7 @@
      "cost": 0.17567230546366536
     },
     {
-     "threshold": Infinity,
+     "threshold": "inf",
      "strong_share": 0.0,
      "accuracy": 0.4533333333333333,
      "cost": 0.17255729959300742
@@ -3213,102 +3068,52 @@
      "handoff_wait_s": 1.1895185811894102
     }
    },
+   "auroc_95ci": [
+    0.7292236476739901,
+    0.8720962532299741
+   ],
+   "diff_vs_full_95ci": [
+    -0.08821520419988281,
+    0.06233766233766229
+   ],
+   "auroc_by_category": {
+    "easy": 0.978021978021978,
+    "gsm8k": 0.7507070707070707,
+    "trap": 0.82
+   },
    "cv_at_budget": {
     "0.25": {
-     "accuracy": 0.5333333333333333,
-     "cost": 0.2354710470079101,
-     "strong_share": 0.09333333333333334,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 64,
-       "threshold": 0.6715290624999999
-      },
-      {
-       "fold": 1,
-       "k": 64,
-       "threshold": 0.6715290624999999
-      },
-      {
-       "fold": 2,
-       "k": 64,
-       "threshold": 0.6818371875
-      },
-      {
-       "fold": 3,
-       "k": 64,
-       "threshold": 0.71738
-      },
-      {
-       "fold": 4,
-       "k": 64,
-       "threshold": 0.70436828125
-      }
-     ]
+     "accuracy": 0.5336666666666666,
+     "accuracy_min": 0.52,
+     "accuracy_max": 0.54,
+     "cost": 0.24319623978514365,
+     "strong_share": 0.10033333333333334,
+     "splits": 20,
+     "k_picked": {
+      "64": 100
+     }
     },
     "0.5": {
-     "accuracy": 0.6733333333333333,
-     "cost": 0.49335141359271356,
-     "strong_share": 0.36,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 64,
-       "threshold": 0.42821796874999996
-      },
-      {
-       "fold": 1,
-       "k": 64,
-       "threshold": 0.45433546874999997
-      },
-      {
-       "fold": 2,
-       "k": 64,
-       "threshold": 0.45433546874999997
-      },
-      {
-       "fold": 3,
-       "k": 64,
-       "threshold": 0.46934375
-      },
-      {
-       "fold": 4,
-       "k": 64,
-       "threshold": 0.45846109375
-      }
-     ]
+     "accuracy": 0.6676666666666666,
+     "accuracy_min": 0.6533333333333333,
+     "accuracy_max": 0.6733333333333333,
+     "cost": 0.4858321384897469,
+     "strong_share": 0.356,
+     "splits": 20,
+     "k_picked": {
+      "64": 100
+     }
     },
     "0.75": {
-     "accuracy": 0.7866666666666666,
-     "cost": 0.7274165227034912,
-     "strong_share": 0.6066666666666667,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 64,
-       "threshold": 0.36335937500000004
-      },
-      {
-       "fold": 1,
-       "k": 64,
-       "threshold": 0.36553109375
-      },
-      {
-       "fold": 2,
-       "k": 64,
-       "threshold": 0.36387953125
-      },
-      {
-       "fold": 3,
-       "k": 64,
-       "threshold": 0.36335937500000004
-      },
-      {
-       "fold": 4,
-       "k": 64,
-       "threshold": 0.36335937500000004
-      }
-     ]
+     "accuracy": 0.7816666666666667,
+     "accuracy_min": 0.7733333333333333,
+     "accuracy_max": 0.7933333333333333,
+     "cost": 0.7309158268914848,
+     "strong_share": 0.6073333333333333,
+     "splits": 20,
+     "k_picked": {
+      "64": 100
+     }
     }
    },
    "cheapest_matching_full_cascade_at_0.5": {
@@ -3321,7 +3126,7 @@
    },
    "curve": [
     {
-     "threshold": -Infinity,
+     "threshold": "-inf",
      "strong_share": 1.0,
      "accuracy": 0.86,
      "cost": 1.038834190779775
@@ -4221,7 +4026,7 @@
      "cost": 0.17386168097148888
     },
     {
-     "threshold": Infinity,
+     "threshold": "inf",
      "strong_share": 0.0,
      "accuracy": 0.4533333333333333,
      "cost": 0.17255729959300742
@@ -4258,102 +4063,52 @@
      "handoff_wait_s": 2.32808585048303
     }
    },
+   "auroc_95ci": [
+    0.7472751386403705,
+    0.8817582108650975
+   ],
+   "diff_vs_full_95ci": [
+    -0.052670150311518234,
+    0.05573391201622409
+   ],
+   "auroc_by_category": {
+    "easy": 0.9560439560439561,
+    "gsm8k": 0.766060606060606,
+    "trap": 0.885
+   },
    "cv_at_budget": {
     "0.25": {
-     "accuracy": 0.52,
-     "cost": 0.25284582623180146,
-     "strong_share": 0.09333333333333334,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 128,
-       "threshold": 0.6096650961538461
-      },
-      {
-       "fold": 1,
-       "k": 128,
-       "threshold": 0.595877890625
-      },
-      {
-       "fold": 2,
-       "k": 128,
-       "threshold": 0.6096650961538461
-      },
-      {
-       "fold": 3,
-       "k": 128,
-       "threshold": 0.630690234375
-      },
-      {
-       "fold": 4,
-       "k": 128,
-       "threshold": 0.595877890625
-      }
-     ]
+     "accuracy": 0.5146666666666666,
+     "accuracy_min": 0.5,
+     "accuracy_max": 0.5266666666666666,
+     "cost": 0.24148902410032322,
+     "strong_share": 0.08033333333333333,
+     "splits": 20,
+     "k_picked": {
+      "128": 100
+     }
     },
     "0.5": {
-     "accuracy": 0.6533333333333333,
-     "cost": 0.5009349226614602,
-     "strong_share": 0.3466666666666667,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 128,
-       "threshold": 0.37571617187499995
-      },
-      {
-       "fold": 1,
-       "k": 128,
-       "threshold": 0.408900859375
-      },
-      {
-       "fold": 2,
-       "k": 128,
-       "threshold": 0.408900859375
-      },
-      {
-       "fold": 3,
-       "k": 128,
-       "threshold": 0.42380109375
-      },
-      {
-       "fold": 4,
-       "k": 128,
-       "threshold": 0.394845390625
-      }
-     ]
+     "accuracy": 0.656,
+     "accuracy_min": 0.64,
+     "accuracy_max": 0.6733333333333333,
+     "cost": 0.49622576113998546,
+     "strong_share": 0.3436666666666667,
+     "splits": 20,
+     "k_picked": {
+      "128": 100
+     }
     },
     "0.75": {
-     "accuracy": 0.7733333333333333,
-     "cost": 0.7191646829762843,
-     "strong_share": 0.58,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": 128,
-       "threshold": 0.281634453125
-      },
-      {
-       "fold": 1,
-       "k": 128,
-       "threshold": 0.306260703125
-      },
-      {
-       "fold": 2,
-       "k": 128,
-       "threshold": 0.306260703125
-      },
-      {
-       "fold": 3,
-       "k": 128,
-       "threshold": 0.3290678125
-      },
-      {
-       "fold": 4,
-       "k": 128,
-       "threshold": 0.3290678125
-      }
-     ]
+     "accuracy": 0.7743333333333332,
+     "accuracy_min": 0.76,
+     "accuracy_max": 0.7866666666666666,
+     "cost": 0.7209884528223868,
+     "strong_share": 0.579,
+     "splits": 20,
+     "k_picked": {
+      "128": 100
+     }
     }
    },
    "cheapest_matching_full_cascade_at_0.5": {
@@ -4366,7 +4121,7 @@
    },
    "curve": [
     {
-     "threshold": -Infinity,
+     "threshold": "-inf",
      "strong_share": 1.0,
      "accuracy": 0.86,
      "cost": 1.077093959154266
@@ -5266,7 +5021,7 @@
      "cost": 0.1741205755766874
     },
     {
-     "threshold": Infinity,
+     "threshold": "inf",
      "strong_share": 0.0,
      "accuracy": 0.4533333333333333,
      "cost": 0.17255729959300742
@@ -5303,102 +5058,52 @@
      "handoff_wait_s": 4.993703703703703
     }
    },
+   "auroc_95ci": [
+    0.7455416262919897,
+    0.8823253586691087
+   ],
+   "diff_vs_full_95ci": [
+    0.0,
+    0.0
+   ],
+   "auroc_by_category": {
+    "easy": 0.9230769230769231,
+    "gsm8k": 0.8153535353535354,
+    "trap": 0.83
+   },
    "cv_at_budget": {
     "0.25": {
-     "accuracy": 0.49333333333333335,
-     "cost": 0.2408631724323888,
-     "strong_share": 0.06666666666666667,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": null,
-       "threshold": 0.5262991796875
-      },
-      {
-       "fold": 1,
-       "k": null,
-       "threshold": 0.5690381602373887
-      },
-      {
-       "fold": 2,
-       "k": null,
-       "threshold": 0.6096650961538461
-      },
-      {
-       "fold": 3,
-       "k": null,
-       "threshold": 0.5690381602373887
-      },
-      {
-       "fold": 4,
-       "k": null,
-       "threshold": 0.5690381602373887
-      }
-     ]
+     "accuracy": 0.49666666666666676,
+     "accuracy_min": 0.4866666666666667,
+     "accuracy_max": 0.5066666666666667,
+     "cost": 0.24136731677687476,
+     "strong_share": 0.06833333333333333,
+     "splits": 20,
+     "k_picked": {
+      "full": 100
+     }
     },
     "0.5": {
-     "accuracy": 0.6733333333333333,
-     "cost": 0.5175234372661096,
-     "strong_share": 0.34,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": null,
-       "threshold": 0.3197712290502793
-      },
-      {
-       "fold": 1,
-       "k": null,
-       "threshold": 0.3473110223642173
-      },
-      {
-       "fold": 2,
-       "k": null,
-       "threshold": 0.3461487830687831
-      },
-      {
-       "fold": 3,
-       "k": null,
-       "threshold": 0.3598432537313433
-      },
-      {
-       "fold": 4,
-       "k": null,
-       "threshold": 0.332377305936073
-      }
-     ]
+     "accuracy": 0.656,
+     "accuracy_min": 0.64,
+     "accuracy_max": 0.6733333333333333,
+     "cost": 0.4902945885852243,
+     "strong_share": 0.3143333333333334,
+     "splits": 20,
+     "k_picked": {
+      "full": 100
+     }
     },
     "0.75": {
-     "accuracy": 0.7533333333333333,
-     "cost": 0.7139754740598022,
-     "strong_share": 0.5333333333333333,
-     "chosen": [
-      {
-       "fold": 0,
-       "k": null,
-       "threshold": 0.24710772455089824
-      },
-      {
-       "fold": 1,
-       "k": null,
-       "threshold": 0.2656027536231884
-      },
-      {
-       "fold": 2,
-       "k": null,
-       "threshold": 0.2656027536231884
-      },
-      {
-       "fold": 3,
-       "k": null,
-       "threshold": 0.2745725647058823
-      },
-      {
-       "fold": 4,
-       "k": null,
-       "threshold": 0.2515038268156425
-      }
-     ]
+     "accuracy": 0.7606666666666666,
+     "accuracy_min": 0.7466666666666667,
+     "accuracy_max": 0.78,
+     "cost": 0.7240318270366545,
+     "strong_share": 0.5416666666666667,
+     "splits": 20,
+     "k_picked": {
+      "full": 100
+     }
     }
    },
    "cheapest_matching_full_cascade_at_0.5": {
@@ -5411,7 +5116,7 @@
    },
    "curve": [
     {
-     "threshold": -Infinity,
+     "threshold": "-inf",
      "strong_share": 1.0,
      "accuracy": 0.86,
      "cost": 1.1725572995930074
@@ -6311,7 +6016,7 @@
      "cost": 0.17505906852053196
     },
     {
-     "threshold": Infinity,
+     "threshold": "inf",
      "strong_share": 0.0,
      "accuracy": 0.4533333333333333,
      "cost": 0.17255729959300742
@@ -6321,100 +6026,130 @@
  },
  "auto_k_cv_at_budget": {
   "0.25": {
-   "accuracy": 0.5333333333333333,
-   "cost": 0.2354710470079101,
-   "strong_share": 0.09333333333333334,
-   "chosen": [
-    {
-     "fold": 0,
-     "k": "64",
-     "threshold": 0.6715290624999999
-    },
-    {
-     "fold": 1,
-     "k": "64",
-     "threshold": 0.6715290624999999
-    },
-    {
-     "fold": 2,
-     "k": "64",
-     "threshold": 0.6818371875
-    },
-    {
-     "fold": 3,
-     "k": "64",
-     "threshold": 0.71738
-    },
-    {
-     "fold": 4,
-     "k": "64",
-     "threshold": 0.70436828125
-    }
-   ]
+   "accuracy": 0.5303333333333333,
+   "accuracy_min": 0.5066666666666667,
+   "accuracy_max": 0.54,
+   "cost": 0.24660703618150373,
+   "strong_share": 0.101,
+   "splits": 20,
+   "k_picked": {
+    "8": 0,
+    "16": 0,
+    "32": 5,
+    "64": 94,
+    "128": 1,
+    "full": 0
+   }
   },
   "0.5": {
-   "accuracy": 0.66,
-   "cost": 0.4917344851086141,
-   "strong_share": 0.36666666666666664,
-   "chosen": [
-    {
-     "fold": 0,
-     "k": "32",
-     "threshold": 0.45784499999999995
-    },
-    {
-     "fold": 1,
-     "k": "32",
-     "threshold": 0.511555625
-    },
-    {
-     "fold": 2,
-     "k": "32",
-     "threshold": 0.5104296875000001
-    },
-    {
-     "fold": 3,
-     "k": "full",
-     "threshold": 0.3598432537313433
-    },
-    {
-     "fold": 4,
-     "k": "32",
-     "threshold": 0.511555625
-    }
-   ]
+   "accuracy": 0.6666666666666667,
+   "accuracy_min": 0.64,
+   "accuracy_max": 0.6866666666666666,
+   "cost": 0.4916879076631952,
+   "strong_share": 0.3666666666666666,
+   "splits": 20,
+   "k_picked": {
+    "8": 0,
+    "16": 0,
+    "32": 80,
+    "64": 14,
+    "128": 1,
+    "full": 5
+   }
   },
   "0.75": {
-   "accuracy": 0.7466666666666667,
-   "cost": 0.7164579994928232,
-   "strong_share": 0.62,
-   "chosen": [
-    {
-     "fold": 0,
-     "k": "64",
-     "threshold": 0.36335937500000004
+   "accuracy": 0.7546666666666666,
+   "accuracy_min": 0.7333333333333333,
+   "accuracy_max": 0.78,
+   "cost": 0.7272436956510488,
+   "strong_share": 0.6166666666666666,
+   "splits": 20,
+   "k_picked": {
+    "8": 43,
+    "16": 0,
+    "32": 0,
+    "64": 48,
+    "128": 8,
+    "full": 1
+   }
+  }
+ },
+ "skip_restating_tokens": {
+  "16-32": {
+   "auroc_weak_wrong": 0.7293758967001436,
+   "cv_at_budget": {
+    "0.25": {
+     "accuracy": 0.538,
+     "accuracy_min": 0.5266666666666666,
+     "accuracy_max": 0.5466666666666666,
+     "cost": 0.24464114698695355,
+     "strong_share": 0.10266666666666666,
+     "splits": 20,
+     "k_picked": {
+      "32": 100
+     }
     },
-    {
-     "fold": 1,
-     "k": "8",
-     "threshold": 0.3729625
+    "0.5": {
+     "accuracy": 0.6496666666666667,
+     "accuracy_min": 0.6333333333333333,
+     "accuracy_max": 0.6666666666666666,
+     "cost": 0.48739924679488533,
+     "strong_share": 0.353,
+     "splits": 20,
+     "k_picked": {
+      "32": 100
+     }
     },
-    {
-     "fold": 2,
-     "k": "64",
-     "threshold": 0.36387953125
-    },
-    {
-     "fold": 3,
-     "k": "8",
-     "threshold": 0.35543
-    },
-    {
-     "fold": 4,
-     "k": "8",
-     "threshold": 0.35543
+    "0.75": {
+     "accuracy": 0.7539999999999999,
+     "accuracy_min": 0.74,
+     "accuracy_max": 0.7733333333333333,
+     "cost": 0.7356595718386344,
+     "strong_share": 0.6296666666666666,
+     "splits": 20,
+     "k_picked": {
+      "32": 100
+     }
     }
-   ]
+   }
+  },
+  "16-64": {
+   "auroc_weak_wrong": 0.8050573888091822,
+   "cv_at_budget": {
+    "0.25": {
+     "accuracy": 0.5459999999999999,
+     "accuracy_min": 0.5333333333333333,
+     "accuracy_max": 0.5533333333333333,
+     "cost": 0.24157206428290157,
+     "strong_share": 0.10300000000000001,
+     "splits": 20,
+     "k_picked": {
+      "64": 100
+     }
+    },
+    "0.5": {
+     "accuracy": 0.679,
+     "accuracy_min": 0.6666666666666666,
+     "accuracy_max": 0.6866666666666666,
+     "cost": 0.4890183002521013,
+     "strong_share": 0.3643333333333333,
+     "splits": 20,
+     "k_picked": {
+      "64": 100
+     }
+    },
+    "0.75": {
+     "accuracy": 0.7803333333333333,
+     "accuracy_min": 0.7666666666666667,
+     "accuracy_max": 0.7933333333333333,
+     "cost": 0.7304566230670769,
+     "strong_share": 0.6053333333333335,
+     "splits": 20,
+     "k_picked": {
+      "64": 100
+     }
+    }
+   }
   }
  },
  "comparison_at_0.5": {

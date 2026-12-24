@@ -10,6 +10,7 @@ Cost is params x generated tokens, normalized so that always-strong = 1.0 (as in
 import math
 
 import numpy as np
+from sklearn.metrics import roc_auc_score
 
 from .routers import fold_ids
 
@@ -115,3 +116,42 @@ def paired_bootstrap(a_ok, b_ok, n: int = 2000, seed: int = 0) -> tuple[float, f
     rng = np.random.default_rng(seed)
     means = diff[rng.integers(0, len(diff), (n, len(diff)))].mean(axis=1)
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
+def cv_over_splits(scores_by_k: dict, *args, budget: float, seeds: int = 20) -> dict:
+    """cv_at_budget averaged over several random fold assignments, with the range of accuracies.
+    One split of 150 problems moves the result by a point or two, so a single split is not reported."""
+    runs = [cv_at_budget(scores_by_k, *args, budget=budget, seed=s) for s in range(seeds)]
+    acc = [r["accuracy"] for r in runs]
+    picks = [c["k"] for r in runs for c in r["chosen"]]
+    return {"accuracy": float(np.mean(acc)), "accuracy_min": min(acc), "accuracy_max": max(acc),
+            "cost": float(np.mean([r["cost"] for r in runs])),
+            "strong_share": float(np.mean([r["strong_share"] for r in runs])), "splits": seeds,
+            "k_picked": {("full" if k is None else str(k)): picks.count(k) for k in scores_by_k}}
+
+
+def random_routing_accuracy(weak_ok, strong_ok, weak_cost_share: float, budget: float) -> float:
+    """Expected accuracy when a coin flip decides who answers (no cascade), at exactly this budget."""
+    q = min(1.0, max(0.0, (budget - weak_cost_share) / (1 - weak_cost_share)))
+    w, s = float(np.mean(weak_ok)), float(np.mean(strong_ok))
+    return w + q * (s - w)
+
+
+def auroc_intervals(y, scores, reference, n: int = 2000, seed: int = 0) -> dict:
+    """95% bootstrap intervals for AUROC(scores) and for AUROC(scores) - AUROC(reference)."""
+    y, scores, reference = np.asarray(y), np.asarray(scores), np.asarray(reference)
+    rng = np.random.default_rng(seed)
+    a, d = [], []
+    for _ in range(n):
+        i = rng.integers(0, len(y), len(y))
+        if y[i].min() == y[i].max():
+            continue
+        a.append(roc_auc_score(y[i], scores[i]))
+        d.append(a[-1] - roc_auc_score(y[i], reference[i]))
+    pct = lambda v: [float(x) for x in np.percentile(v, [2.5, 97.5])]  # noqa: E731
+    return {"auroc_95ci": pct(a), "diff_vs_full_95ci": pct(d)}
+
+
+def window_scores(traces, a: int, b: int):
+    """Mean entropy over tokens a..b, skipping the first a (whole answer if it is shorter than that)."""
+    return np.array([float(np.mean(t[a:b] if len(t) > a else t)) for t in traces])

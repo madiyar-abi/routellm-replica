@@ -31,20 +31,20 @@ def load_traces(path: Path = TRACE_PATH) -> dict[str, list[float]]:
     return {r["id"]: r["ent"] for r in rows}
 
 
-def main() -> None:
+def run(problems: list[dict], weak: list[dict], path: Path = TRACE_PATH) -> None:
+    """Append the per-token entropies of every weak answer in `weak` that `path` does not have yet."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    problems = {p["id"]: p for p in load_problems()}
-    weak = [r for r in load_cache() if r["model"] == "weak"]
-    done = load_traces()
+    problems = {p["id"]: p for p in problems}
+    done = load_traces(path)
     todo = [r for r in weak if r["id"] not in done]
 
     if todo:
         device = _device()
         tok = AutoTokenizer.from_pretrained(MODELS["weak"])
         model = AutoModelForCausalLM.from_pretrained(MODELS["weak"], dtype=torch.float16).to(device).eval()
-        TRACE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        with TRACE_PATH.open("a") as f:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a") as f:
             for i, r in enumerate(todo, 1):
                 prompt = tok.apply_chat_template(
                     [{"role": "user", "content": f"{problems[r['id']]['prompt']}\n\n{SUFFIX}"}],
@@ -60,11 +60,11 @@ def main() -> None:
                 if i % 25 == 0:
                     print(f"{i}/{len(todo)}")
 
-    traces = load_traces()
+    traces = load_traces(path)
     diffs = [abs(sum(traces[r["id"]]) / len(traces[r["id"]]) - r["ent_mean"]) for r in weak]
     print(f"traces={len(traces)}/{len(weak)} within_0.02={sum(d < 0.02 for d in diffs)} "
           f"max_abs_diff={max(diffs):.4f}")
 
 
 if __name__ == "__main__":
-    main()
+    run(load_problems(), [r for r in load_cache() if r["model"] == "weak"])

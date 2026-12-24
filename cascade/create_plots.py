@@ -13,6 +13,7 @@ import numpy as np
 
 from .create_eval import RESULTS_PATH, load_inputs
 from .plots import _frontier
+from .stop_check import OUT_PATH as STOP_PATH
 
 OUT = Path("assets/create")
 RIGHT, WRONG, ACCENT, GREY = "#2A9D5C", "#E4572E", "#2E86AB", "#9aa0a6"
@@ -30,15 +31,19 @@ def auroc_vs_k(r):
     y = [r["per_k"][k]["auroc_weak_wrong"] for k in ks]
     fig, ax = plt.subplots(figsize=(8, 4.5))
     ax.plot(range(len(ks)), y, "o-", color=WRONG, lw=2)
+    ci = [r["per_k"][k]["auroc_95ci"] for k in ks]
+    ax.fill_between(range(len(ks)), [c[0] for c in ci], [c[1] for c in ci], color=WRONG, alpha=0.12,
+                    label="95% interval")
+    ax.legend(loc="lower right")
     for i, v in enumerate(y):
         ax.annotate(f"{v:.2f}", (i, v), xytext=(0, 8), textcoords="offset points", ha="center")
     ax.axhline(BUILD_AUROC, ls="--", color=GREY)
-    ax.annotate("Build router (reads only the question)", (0, BUILD_AUROC - 0.025), color=GREY)
+    ax.annotate("Build router (reads only the question)", (len(ks) - 1, BUILD_AUROC - 0.025), color="dimgray", ha="right")
     ax.axhline(0.5, ls=":", color="lightgray")
     ax.set_xticks(range(len(ks)), [f"first {k}" if k != "full" else "whole answer" for k in ks])
     ax.set_xlabel("Tokens of the small model's answer read so far")
     ax.set_ylabel("AUROC: predicting the small model is wrong")
-    ax.set_ylim(0.45, 0.9)
+    ax.set_ylim(0.45, 0.92)
     ax.set_title("The warning sign appears between token 16 and token 64")
     ax.grid(alpha=0.3)
     _save(fig, "auroc_vs_k.png")
@@ -93,17 +98,16 @@ def pareto(r):
     _save(fig, "pareto_early_exit.png")
 
 
-def handoff(r):
-    c = r["comparison_at_0.5"]
-    labels = ["Iterate cascade\n(reads whole answer)", f"Early exit\n(reads {c['early_k']} tokens)"]
-    vals = [c["full"]["handoff_wait_s"], c["early"]["handoff_wait_s"]]
+def handoff(stop):
+    labels = ["Iterate cascade\n(reads whole answer)", f"Early exit\n(reads {stop['k']} tokens)"]
+    vals = [stop["full_wait_s"]["mean"], stop["early_wait_s"]["mean"]]
     fig, ax = plt.subplots(figsize=(8, 3.6))
     bars = ax.barh(labels, vals, color=[GREY, WRONG])
     for b, v in zip(bars, vals):
         ax.annotate(f"{v:.1f} s", (v, b.get_y() + b.get_height() / 2), xytext=(6, 0),
                     textcoords="offset points", va="center")
     ax.set_xlim(0, max(vals) * 1.25)
-    ax.set_xlabel("Seconds in the small model before the big model starts (escalated questions)")
+    ax.set_xlabel("Seconds in the small model before the big model starts (measured, escalated questions)")
     ax.set_title(f"Hard questions reach the big model {vals[0] / vals[1]:.0f}x sooner")
     ax.grid(alpha=0.3, axis="x")
     _save(fig, "handoff_wait.png")
@@ -139,6 +143,6 @@ if __name__ == "__main__":
     auroc_vs_k(res)
     entropy_by_position(data)
     pareto(res)
-    handoff(res)
+    handoff(json.loads(STOP_PATH.read_text()))
     example_trace(res, data)
     print(f"wrote {sorted(p.name for p in OUT.glob('*.png'))}")

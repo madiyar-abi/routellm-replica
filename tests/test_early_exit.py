@@ -89,3 +89,32 @@ def test_paired_bootstrap_brackets_the_observed_difference():
     b = np.array([1, 0, 1, 0] * 25, bool)
     lo, hi = paired_bootstrap(a, b, n=500, seed=0)
     assert lo <= 0.25 <= hi and lo > 0
+
+
+def test_random_routing_hits_both_ends():
+    from cascade.early_exit import random_routing_accuracy
+    w, s = np.array([1, 0, 0, 0]), np.array([1, 1, 1, 0])
+    assert random_routing_accuracy(w, s, 0.2, 0.2) == 0.25
+    assert random_routing_accuracy(w, s, 0.2, 1.0) == 0.75
+    assert math.isclose(random_routing_accuracy(w, s, 0.2, 0.6), 0.5)
+
+
+def test_window_scores_skip_the_start_but_keep_short_answers():
+    from cascade.early_exit import window_scores
+    assert window_scores([[9.0, 9.0, 1.0, 3.0, 8.0], [4.0, 6.0]], 2, 4).tolist() == [2.0, 5.0]
+
+
+def test_cv_over_splits_reports_range_and_every_pick():
+    from cascade.early_exit import cv_over_splits
+    traces, *rest = _data()
+    weak_ok, strong_ok, weak_len, strong_cost = rest
+    ks = {k: prefix_scores(traces, k) for k in (8, None)}
+    out = cv_over_splits(ks, weak_ok, strong_ok, weak_len, 0.5, strong_cost, budget=0.6, seeds=3)
+    assert out["accuracy_min"] <= out["accuracy"] <= out["accuracy_max"]
+    assert sum(out["k_picked"].values()) == 3 * 5
+
+
+def test_auroc_interval_of_the_reference_against_itself_is_zero():
+    from cascade.early_exit import auroc_intervals
+    y, s = np.array([0, 1] * 20), np.random.default_rng(0).random(40)
+    assert auroc_intervals(y, s, s, n=50)["diff_vs_full_95ci"] == [0.0, 0.0]

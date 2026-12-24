@@ -18,6 +18,7 @@ from pathlib import Path
 DEFAULTS_PATH = Path("data/create/results.json")
 FALLBACK = (32, 0.3)
 FULL_ANSWER_K = 10**9
+MAX_NEW_TOKENS = 512  # same limit as the benchmark; shorter limits cut answers off before "Answer:"
 GREEN, YELLOW, RED, DIM, BOLD, RESET = "\033[32m", "\033[33m", "\033[31m", "\033[2m", "\033[1m", "\033[0m"
 
 
@@ -98,12 +99,19 @@ def _model(key: str) -> Model:
     return _cache[key]
 
 
+def _fmt(answer) -> str:
+    return "none found" if answer is None else f"{answer:g}"
+
+
 def run(question: str, k: int, tau: float, max_new_tokens: int) -> dict:
     from .grading import extract_answer
 
-    print(f"\n{BOLD}Small model (Qwen2.5-0.5B){RESET}  {DIM}decides after {k} tokens, threshold {tau:.2f}{RESET}")
+    print(f"\n{BOLD}Small model (Qwen2.5-0.5B){RESET}  {DIM}decides after {'the whole answer' if k >= FULL_ANSWER_K else f'{k} tokens'}, "
+          f"threshold {tau:.2f}{RESET}")
+    # Load both models before starting the clocks, so the printed seconds are generation time only.
+    weak, strong = _model("weak"), _model("strong")
     ents, shown, decision, text, t0 = [], "", "wait", "", time.perf_counter()
-    for text, ent, finished in _model("weak").stream(question, max_new_tokens):
+    for text, ent, finished in weak.stream(question, max_new_tokens):
         if ent is not None:
             ents.append(ent)  # the end-of-answer step counts too, as in the traces
         if ent is not None and not finished:
@@ -126,18 +134,18 @@ def run(question: str, k: int, tau: float, max_new_tokens: int) -> dict:
           f"({'≥' if decision == 'escalate' else '<'} {tau:.2f}) ──{RESET}")
 
     if decision != "escalate":
-        print(f"{GREEN}{BOLD}Kept the small model's answer.{RESET}  Answer: {extract_answer(text)}  "
+        print(f"{GREEN}{BOLD}Kept the small model's answer.{RESET}  Answer: {_fmt(extract_answer(text))}  "
               f"{DIM}({len(ents)} tokens, {weak_s:.1f} s, big model never called){RESET}")
         return {"decision": "keep", "answer": extract_answer(text), "weak_tokens": len(ents)}
 
     print(f"{RED}{BOLD}Stopped the small model after {len(ents)} tokens. Asking the big model.{RESET}")
     print(f"\n{BOLD}Big model (Qwen2.5-3B){RESET}")
     t1, shown, n = time.perf_counter(), "", 0
-    for text, ent, finished in _model("strong").stream(question, max_new_tokens):
+    for text, ent, finished in strong.stream(question, max_new_tokens):
         sys.stdout.write(text[len(shown):])
         sys.stdout.flush()
         shown, n = text, n + (not finished)
-    print(f"\n{BOLD}Answer: {extract_answer(text)}{RESET}  {DIM}(small: {len(ents)} tokens, {weak_s:.1f} s; "
+    print(f"\n{BOLD}Answer: {_fmt(extract_answer(text))}{RESET}  {DIM}(small: {len(ents)} tokens, {weak_s:.1f} s; "
           f"big: {n} tokens, {time.perf_counter() - t1:.1f} s){RESET}")
     return {"decision": "escalate", "answer": extract_answer(text), "weak_tokens": len(ents), "strong_tokens": n}
 
@@ -149,21 +157,28 @@ def main(argv=None) -> None:
     ap.add_argument("--problem", help="id from data/iterate/problems.json, e.g. trap_10")
     ap.add_argument("--k", type=int, default=k0)
     ap.add_argument("--tau", type=float, default=tau0)
-    ap.add_argument("--max-new-tokens", type=int, default=256)
+    ap.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS)
     a = ap.parse_args(argv)
+    if a.k < 1:
+        ap.error("--k must be at least 1")
     if not DEFAULTS_PATH.exists() and a.k == FALLBACK[0] and a.tau == FALLBACK[1]:
         print(f"{DIM}{DEFAULTS_PATH} not found; using k={FALLBACK[0]}, threshold={FALLBACK[1]}{RESET}")
 
     if a.problem:
         from .dataset import load_problems
-        p = next(p for p in load_problems() if p["id"] == a.problem)
+        p = next((p for p in load_problems() if p["id"] == a.problem), None)
+        if p is None:
+            ap.error(f"unknown problem id {a.problem!r}; ids are in data/iterate/problems.json")
         print(f"{BOLD}Q:{RESET} {p['prompt']}  {DIM}(correct answer: {p['gold']:g}){RESET}")
         run(p["prompt"], a.k, a.tau, a.max_new_tokens)
     elif a.question:
         run(a.question, a.k, a.tau, a.max_new_tokens)
     else:
-        while (q := input(f"\n{BOLD}Question>{RESET} ").strip()):
-            run(q, a.k, a.tau, a.max_new_tokens)
+        try:
+            while (q := input(f"\n{BOLD}Question>{RESET} ").strip()):
+                run(q, a.k, a.tau, a.max_new_tokens)
+        except (EOFError, KeyboardInterrupt):
+            print()
 
 
 if __name__ == "__main__":

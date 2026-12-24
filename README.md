@@ -25,9 +25,9 @@ Code is in `cascade/`; the full write-up is [STAGE_3_ITERATE_WRITEUP.md](STAGE_3
 The Iterate cascade reads the small model's entropy only after it has written its whole answer. In Stage 4 I measured how early that warning appears, and built a router that stops the small model after its first *k* tokens.
 
 Results:
-- The first 16 tokens carry no signal (AUROC 0.58), because the small model opens by restating the question. After 64 tokens the signal is as good as reading the whole answer (0.81 vs 0.82).
-- At half the compute budget, stopping after 32 tokens matches the Iterate cascade's accuracy (68.7% vs 67.3%, cross-validated; within noise) at the same cost.
-- Escalated questions reach the big model after 0.6 s instead of 4.8 s.
+- The first 16 tokens carry no signal (AUROC 0.58), because the small model opens by restating the question. After 64 tokens the signal is about as good as reading the whole answer (0.81 vs 0.82).
+- At half the compute budget, stopping after 32 tokens matches the Iterate cascade's accuracy (67.5% vs 65.6%, cross-validated; within noise) at the same cost. Coin-flip routing gets 61.4%.
+- Escalated questions reach the big model after 0.53 s instead of 4.65 s (measured).
 
 Try it: `python3 -m cascade.live --problem trap_10`. Full write-up: [STAGE_4_CREATE_WRITEUP.md](STAGE_4_CREATE_WRITEUP.md).
 

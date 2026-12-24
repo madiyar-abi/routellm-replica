@@ -35,12 +35,13 @@ def load_cache(path: Path = CACHE_PATH) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def run(model_key: str, limit: int | None = None) -> int:
+def run(model_key: str, limit: int | None = None, problems: list[dict] | None = None,
+        cache_path: Path = CACHE_PATH) -> int:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     name = MODELS[model_key]
-    done = {(r["model"], r["id"]) for r in load_cache()}
-    todo = [p for p in load_problems() if (model_key, p["id"]) not in done][:limit]
+    done = {(r["model"], r["id"]) for r in load_cache(cache_path)}
+    todo = [p for p in (problems or load_problems()) if (model_key, p["id"]) not in done][:limit]
     if not todo:
         return 0
 
@@ -49,8 +50,8 @@ def run(model_key: str, limit: int | None = None) -> int:
     model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float16).to(device).eval()
     params_b = model.num_parameters() / 1e9
 
-    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with CACHE_PATH.open("a") as f:
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    with cache_path.open("a") as f:
         for i, prob in enumerate(todo, 1):
             text_in = tok.apply_chat_template(
                 [{"role": "user", "content": f"{prob['prompt']}\n\n{SUFFIX}"}],

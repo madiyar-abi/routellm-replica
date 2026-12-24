@@ -53,3 +53,51 @@ def test_stream_reproduces_cached_weak_answer():
     assert cached.startswith(text)
     trace = load_traces()["trap_10"][:32]
     assert max(abs(a - b) for a, b in zip(ents, trace)) < 0.05
+
+
+class _FakeModel:
+    """Streams n one-word tokens with constant entropy, then finishes."""
+    def __init__(self, n, ent, answer):
+        self.n, self.ent, self.answer = n, ent, answer
+
+    def stream(self, question, max_new_tokens):
+        for i in range(1, self.n + 1):
+            yield "x " * i, self.ent, False
+        yield "x " * self.n + f"Answer: {self.answer}", self.ent, True
+
+
+def _patch(monkeypatch, ent, load_s=0.0):
+    import time
+
+    from cascade import live
+    models = {"weak": _FakeModel(20, ent, 101), "strong": _FakeModel(5, 0.1, 2)}
+    monkeypatch.setattr(live, "_model", lambda key: (time.sleep(load_s), models[key])[1])
+    return live
+
+
+def test_run_escalates_and_keeps(monkeypatch):
+    out = _patch(monkeypatch, ent=0.9).run("q", k=8, tau=0.5, max_new_tokens=512)
+    assert out == {"decision": "escalate", "answer": 2.0, "weak_tokens": 8, "strong_tokens": 5}
+    out = _patch(monkeypatch, ent=0.1).run("q", k=8, tau=0.5, max_new_tokens=512)
+    assert out == {"decision": "keep", "answer": 101.0, "weak_tokens": 21}
+
+
+def test_printed_seconds_exclude_model_loading(monkeypatch, capsys):
+    import re
+    _patch(monkeypatch, ent=0.9, load_s=0.3).run("q", k=8, tau=0.5, max_new_tokens=512)
+    secs = [float(x) for x in re.findall(r"tokens, ([\d.]+) s", capsys.readouterr().out)]
+    assert len(secs) == 2 and max(secs) < 0.2
+
+
+def test_live_uses_the_benchmark_token_limit():
+    from cascade import generate, live
+    assert live.MAX_NEW_TOKENS == generate.MAX_NEW_TOKENS
+
+
+def test_bad_arguments_exit_cleanly():
+    import pytest
+
+    from cascade.live import main
+    for argv in (["--problem", "nope"], ["--k", "0", "q"]):
+        with pytest.raises(SystemExit):
+            main(argv)
