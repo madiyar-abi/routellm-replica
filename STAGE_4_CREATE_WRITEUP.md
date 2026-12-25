@@ -23,7 +23,7 @@ If the warning shows up early, the router can stop the small model mid-answer an
 - **A real stop, timed** (`cascade/stop_check.py`). Accuracy and cost are computed on cached answers, so I also ran the small model again on all 150 questions, really stopped it after *k* tokens, checked the result against the cache and timed the wait.
 - **A live terminal demo** (`python3 -m cascade.live`): the small model's tokens stream coloured by entropy, the router decides at token *k*, and the big model takes over when it escalates.
 
-Every number below comes from `data/create/results.json` or `data/create/stop_check.json`.
+Every number below comes from `results.json`, `stop_check.json` or `fresh_results.json` in `data/create/`.
 
 ## Results
 
@@ -95,6 +95,25 @@ The benchmark mixes easy arithmetic, GSM8K and trick questions, so a router coul
 
 On GSM8K alone the whole answer looks better than the first 64 tokens, so on real math problems part of the warning may come later. With 100 questions that gap is still within noise.
 
+### On 100 questions it had never seen
+
+The router was tuned on the 150 problems above, so I drew 100 new GSM8K problems and ran both models on them with *k* = 32 and both thresholds frozen (`cascade/fresh_test.py`, results in `data/create/fresh_results.json`).
+
+| AUROC on the new questions | First 8 | First 16 | First 32 | First 64 | First 128 | Whole answer |
+|---|---|---|---|---|---|---|
+| Predicting the small model is wrong | 0.60 | 0.61 | 0.70 | 0.75 | 0.78 | 0.75 |
+
+**The timing of the warning held up.** The first 16 tokens again say little, and 64 tokens are again as good as the whole answer.
+
+| Frozen settings, 100 new questions | Iterate cascade | Early exit after 32 tokens |
+|---|---|---|
+| Accuracy (small alone 39%, big alone 88%) | 52% | 59% |
+| Compute cost | 0.43 | 0.46 |
+| Coin-flip routing at the same cost | 54.5% | 56.2% |
+| Gain over the coin flip, 95% interval | −6.7 to +1.9 points | −1.7 to +7.2 points |
+
+**The routing gain is not proven here.** Early exit did at least as well as the Iterate cascade, but on these questions neither one clearly beats a coin flip at the same cost. The new set is harder and all one type: without easy and trick questions to separate, the signal is weaker (0.75 against 0.82 for the whole answer), and thresholds tuned on the mixed set let too many wrong answers through.
+
 ### A worked example
 
 "You are running a race and you pass the person in second place. What place are you in now?" The small model's first 32 tokens have mean entropy 0.82, above the threshold of 0.51. The router stops it and asks the big model, which answers 2 (correct). Left alone, the small model would have written 328 more tokens and answered 101.
@@ -106,7 +125,7 @@ On GSM8K alone the whole answer looks better than the first 64 tokens, so on rea
 - **Compute savings are small here.** The 0.5B model costs only 17% as much as the 3B model, so stopping it early can't save much compute; most of the money goes to the big model either way. The gain is time. With a bigger small model, or real API prices where the small model is a larger share, it would also save more money.
 - **Accuracy and cost are computed on cached answers.** Under the decoding Iterate used (greedy, with each model's default repetition penalty: 1.1 for 0.5B, 1.05 for 3B), stopping after *k* tokens produces exactly the first *k* tokens of the full answer, and the real run confirms it.
 - **The measured wait is only the small model's part**, on one laptop, with the model already loaded. The full time to an answer is still dominated by the big model, which takes 16.3 s on average here.
-- **150 problems, one model pair, mostly math word problems.** The "restating the question" pattern may not hold for other prompts or models. Thresholds were tuned on these same problems; cross-validation helps but is not a fresh test set.
+- **150 problems, one model pair, mostly math word problems.** The "restating the question" pattern may not hold for other prompts or models. Thresholds were tuned on these same problems; on 100 new questions the timing held, but the gain over random routing did not reach significance.
 - **The threshold τ = 0.51 for the demo is in-sample** (best at budget 0.5 across all 150 problems).
 
 ## Related work
@@ -121,7 +140,7 @@ So I don't claim to have invented stopping on early entropy. What I add is a mea
 
 ## What's next
 
-- **A fresh test set.** `cascade/fresh_test.py` holds 100 new GSM8K questions, with *k* and both thresholds frozen at the values above. It has not been run yet.
+- **Better thresholds for hard questions.** On new GSM8K problems the frozen thresholds escalated too few wrong answers. Setting them per question type, or on a larger tuning set, is the first thing to fix.
 - A second model pair (for example 1.5B → 7B) to see whether the 16-to-64-token window holds.
 - A small probe on hidden states instead of entropy, which David (2025) suggests could decide even earlier.
 
@@ -132,6 +151,7 @@ pip install -r requirements-iterate.txt
 python3 -m cascade.trace          # one forward pass of the 0.5B model, ~20 s
 python3 -m cascade.create_eval    # -> data/create/results.json
 python3 -m cascade.stop_check     # really stops the 0.5B model and times it, ~5 min
+python3 -m cascade.fresh_test --generate   # 100 new questions, both models, ~40 min of GPU
 python3 -m cascade.create_plots   # -> assets/create/*.png
 python3 -m cascade.live --problem trap_10
 python3 -m pytest tests -q

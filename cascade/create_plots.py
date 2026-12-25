@@ -13,6 +13,7 @@ import numpy as np
 
 from .create_eval import RESULTS_PATH, load_inputs
 from .plots import _frontier
+from .fresh_test import RESULTS as FRESH_PATH
 from .stop_check import OUT_PATH as STOP_PATH
 
 OUT = Path("assets/create")
@@ -26,17 +27,19 @@ def _save(fig, name):
     plt.close(fig)
 
 
-def auroc_vs_k(r):
+def auroc_vs_k(r, fresh):
     ks = r["ks"]
     y = [r["per_k"][k]["auroc_weak_wrong"] for k in ks]
     fig, ax = plt.subplots(figsize=(8, 4.5))
-    ax.plot(range(len(ks)), y, "o-", color=WRONG, lw=2)
+    ax.plot(range(len(ks)), y, "o-", color=WRONG, lw=2, label="150 original problems")
+    ax.plot(range(len(ks)), [fresh["auroc_by_k"][k]["auroc"] for k in ks], "s--", color=ACCENT, lw=2,
+            label=f"{fresh['n']} new GSM8K problems")
     ci = [r["per_k"][k]["auroc_95ci"] for k in ks]
     ax.fill_between(range(len(ks)), [c[0] for c in ci], [c[1] for c in ci], color=WRONG, alpha=0.12,
-                    label="95% interval")
+                    label="95% interval (original)")
     ax.legend(loc="lower right")
     for i, v in enumerate(y):
-        ax.annotate(f"{v:.2f}", (i, v), xytext=(0, 8), textcoords="offset points", ha="center")
+        ax.annotate(f"{v:.2f}", (i, v), xytext=(0, 8 if i > 1 else -18), textcoords="offset points", ha="center")
     ax.axhline(BUILD_AUROC, ls="--", color=GREY)
     ax.annotate("Build router (reads only the question)", (len(ks) - 1, BUILD_AUROC - 0.025), color="dimgray", ha="right")
     ax.axhline(0.5, ls=":", color="lightgray")
@@ -140,7 +143,7 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     res = json.loads(RESULTS_PATH.read_text())
     data = load_inputs()
-    auroc_vs_k(res)
+    auroc_vs_k(res, json.loads(FRESH_PATH.read_text()))
     entropy_by_position(data)
     pareto(res)
     handoff(json.loads(STOP_PATH.read_text()))

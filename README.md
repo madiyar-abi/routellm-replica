@@ -27,6 +27,7 @@ The Iterate cascade reads the small model's entropy only after it has written it
 Results:
 - The first 16 tokens carry no signal (AUROC 0.58), because the small model opens by restating the question. After 64 tokens the signal is about as good as reading the whole answer (0.81 vs 0.82).
 - At half the compute budget, stopping after 32 tokens matches the Iterate cascade's accuracy (67.5% vs 65.6%, cross-validated; within noise) at the same cost. Coin-flip routing gets 61.4%.
+- On 100 new questions with frozen settings the timing of the signal held (AUROC 0.61 after 16 tokens, 0.75 after 64, 0.75 for the whole answer). Accuracy was 59% vs 52% for the Iterate cascade, but neither clearly beats coin-flip routing there.
 - Escalated questions reach the big model after 0.53 s instead of 4.65 s (measured).
 
 Try it: `python3 -m cascade.live --problem trap_10`. Full write-up: [STAGE_4_CREATE_WRITEUP.md](STAGE_4_CREATE_WRITEUP.md).
